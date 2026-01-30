@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>IntuitiveCare - Dashboard ANS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .header-gradient { background: linear-gradient(90deg, #1e3c72 0%, #2a5298 100%); color: white; }
+    </style>
+</head>
+<body class="bg-light">
+
+<nav class="navbar header-gradient shadow-sm mb-4">
+    <div class="container">
+        <span class="navbar-brand mb-0 h1 text-white">📊 Dashboard de Demonstrações ANS</span>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="card shadow-sm">
+        <div class="card-header bg-white">
+            <h5 class="card-title mb-0">Top 100 Registros Contábeis (Eventos de Assistência à Saúde)</h5>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                    <tr>
+                        <th>Data</th>
+                        <th>Reg. ANS</th>
+                        <th>Razão Social</th>
+                        <th>Descrição</th>
+                        <th class="text-end">Valor (R$)</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="row : ${dados}">
+                        <td th:text="${row.data_referencia}"></td>
+                        <td th:text="${row.reg_ans}"></td>
+                        <td th:text="${row.razao_social}"></td>
+                        <td><span class="badge bg-info text-dark" th:text="${row.descricao}"></span></td>
+                        <td class="text-end fw-bold" th:text="${#numbers.formatDecimal(row.valor_saldo, 1, 'POINT', 2, 'COMMA')}"></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="text-center mt-5 pb-4 text-muted">
+    <small>Desenvolvido por Mauricio Filadelfo Filho - Teste Técnico IntuitiveCare 2026</small>
+</footer>
+
+</body>
+</html>
