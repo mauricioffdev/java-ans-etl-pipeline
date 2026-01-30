@@ -8,8 +8,7 @@ Para obter os arquivos das Demonstrações Contábeis, identifiquei que o servid
 4. Filtra e ordena os arquivos para selecionar apenas os referentes aos últimos 3 trimestres disponíveis.
 
 **Trade-off Técnico (Jsoup vs API Rest):**
-Como a ANS não fornece uma API REST documentada para listagem direta desses arquivos históricos,   
-optei por utilizar a biblioteca **Jsoup** para fazer o *parsing* do HTML do diretório de arquivos.
+Como a ANS não fornece uma API REST documentada para listagem direta desses arquivos históricos, optei por utilizar a biblioteca **Jsoup** para fazer o *parsing* do HTML do diretório de arquivos.
 * *Pró:* Solução leve e resiliente a mudanças simples de layout.
 * *Contra:* Se a ANS mudar radicalmente a estrutura do HTML (ex: para uma SPA em React), o crawler precisará de manutenção.
 
